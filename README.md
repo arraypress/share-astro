@@ -83,10 +83,11 @@ CSS variables: `--ap-share-size` (2.5rem), `--ap-share-gap` (0.25rem),
 The link builders have no Astro or DOM dependency:
 
 ```ts
-import { shareLinks, shareHref } from '@arraypress/share-astro/links';
+import { shareLinks, shareHref, taggedUrl } from '@arraypress/share-astro/links';
 
 shareHref('whatsapp', { url, title });
 shareLinks({ url, title }, ['x', 'bluesky', 'email']); // [{ id, label, href, url }]
+taggedUrl({ url, title, utm: { medium: 'social' } }, 'x'); // the URL alone, with that network's UTM tags
 ```
 
 ## Notes
